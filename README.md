@@ -1,6 +1,6 @@
 # Reading 32K tokens of code on a fanless M5 MacBook Air
 
-Aster Vale · Preprint · 4 December 2026
+Alex Hurley · Preprint · 4 December 2026
 
 Repository: https://github.com/ahh1539/qwen-m5-air-prefill
 

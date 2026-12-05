@@ -1,6 +1,6 @@
 # Reading 32K tokens of code on a fanless M5 MacBook Air
 
-**Aster Vale (pseudonym) · Systems measurement preprint · 4 December 2026 · updated 5 December 2026**
+**Alex Hurley · Systems measurement preprint · 4 December 2026 · updated 5 December 2026**
 
 ## Abstract
 
