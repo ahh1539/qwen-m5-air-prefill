@@ -1,0 +1,47 @@
+==> Verified oMLX v0.8.5 code_mixed.txt (1602480 bytes, SHA256=ac3fbc6b16bf18cbc76fd022c1d9ff1b1c4484587815ea6a882b9c7731b2277a)
+==> Port=19877, ctx=163840, pairs=1, uuid_source=historical:six-runs.json, out_dir=capture
+
+[r1] Launching ctrl_st1 (uuid=BENCH-83b4070615b6...) ...
+[r1] ctrl_st1		| pp32768=594.73 (ttft=55.10s) | tg128=56.67 | wall128=57.34s | pre_J= 900.5J tot_J= 929.9J W=16.3 th=0 cov=0.99 | ptoks=9b3f9c115922 out=f73e07c1c3be1e86 | draft acceptance = 0.69106 (   85 accepted /   123 generated), mean len =	3.07
+     [FA_DISPATCH_COUNT] sparse_tensor=640 fa_vec_sparse=440 | None
+
+[r1] Launching cand_st2_ACDEFHIJK (uuid=BENCH-83b4070615b6...) ...
+[r1] cand_st2_ACDEFHIJK | pp32768=676.89 (ttft=48.41s) | tg128=52.54 | wall128=50.84s | pre_J= 776.2J tot_J= 807.6J W=16.0 th=1 cov=0.99 | ptoks=9b3f9c115922 out=f73e07c1c3be1e86 | draft acceptance = 0.69106 (   85 accepted /   123 generated), mean len =	3.07
+     [FA_DISPATCH_COUNT] sparse_tensor=640 fa_vec_sparse=440 direct_idx=560 hc_fuse=0 cont_ssm_conv=1320 concat_ssm=1920 tiled_tr=128 cpy_f4=8350 mmid_reuse=4160 mmid_zskip=7488 sig_mul=0 gdn_r4=1920 | [SWA_SKIP_COUNT] skipped=28 ran=48
+
+=== REPLAY SUMMARY ===
+{
+  "corpus_bytes": 1602480,
+  "corpus_sha256": "ac3fbc6b16bf18cbc76fd022c1d9ff1b1c4484587815ea6a882b9c7731b2277a",
+  "uuid_source": "historical:six-runs.json",
+  "ctx_size": 163840,
+  "ctrl_bin_sha256": "dc80b77240b5a3f893001301590842cc1f4d9c83970df4d45552c460ffb18341",
+  "cand_bin_sha256": "dc80b77240b5a3f893001301590842cc1f4d9c83970df4d45552c460ffb18341",
+  "ctrl_metal_sha256": "35fde3e49bc85d30fd692e88f8f26cb070ee7721baf49f4cc826125035aa7dc9",
+  "cand_metal_sha256": "a44b973e6fd043d1968a7c9cffc1e76528f9cef8c571a95343b564adff019fa2",
+  "ctrl_mean_pp": 594.73,
+  "cand_mean_pp": 676.89,
+  "ctrl_mean_ttft_s": 55.102,
+  "cand_mean_ttft_s": 48.415,
+  "ctrl_mean_tg128": 56.67,
+  "cand_mean_tg128": 52.54,
+  "ctrl_mean_wall128_s": 57.344,
+  "cand_mean_wall128_s": 50.836,
+  "ctrl_mean_pre_j": 900.5,
+  "cand_mean_pre_j": 776.2,
+  "ctrl_mean_tot_j": 929.9,
+  "cand_mean_tot_j": 807.6,
+  "pair_matches": [
+    {
+      "rep": "r1",
+      "uuid": "83b4070615b649d791fd269a79f87a90",
+      "prompt_tokens_exact": true,
+      "toks_exact": true,
+      "text_exact": true,
+      "acc_exact": true,
+      "pp_delta": 82.16,
+      "wall_delta": -6.508
+    }
+  ]
+}
+Saved capture/replay_results.json

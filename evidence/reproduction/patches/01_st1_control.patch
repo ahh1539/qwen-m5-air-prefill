@@ -1,0 +1,489 @@
+diff --git a/ggml/src/ggml-metal/CMakeLists.txt b/ggml/src/ggml-metal/CMakeLists.txt
+index 0ecc07c..4481914 100644
+--- a/ggml/src/ggml-metal/CMakeLists.txt
++++ b/ggml/src/ggml-metal/CMakeLists.txt
+@@ -239,7 +239,7 @@ else()
+         add_custom_command(
+             OUTPUT ${AIR_FA_TENSOR}
+             COMMAND xcrun -sdk ${METAL_SDK} metal ${XC_FLAGS_TENSOR} -DGGML_METAL_HAS_TENSOR -DGGML_METAL_HAS_BF16 -I ${CMAKE_RUNTIME_OUTPUT_DIRECTORY} -c ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/kernels/fa_tensor.metal -o ${AIR_FA_TENSOR}
+-            DEPENDS kernels/fa_tensor.metal kernels/common.h ${METALLIB_COMMON} ggml-metal-impl.h
++            DEPENDS kernels/fa_tensor.metal kernels/common.h kernels/dequantize.h ${METALLIB_COMMON} ggml-metal-impl.h
+             COMMENT "Compiling kernels/fa_tensor.metal (tensor API)"
+             VERBATIM
+         )
+diff --git a/ggml/src/ggml-metal/ggml-metal-device.cpp b/ggml/src/ggml-metal/ggml-metal-device.cpp
+index 6af80a1..be53c9a 100644
+--- a/ggml/src/ggml-metal/ggml-metal-device.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-device.cpp
+@@ -2088,6 +2088,41 @@ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_v
+     return res;
+ }
+ 
++ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_sparse_tensor(
++        ggml_metal_library_t lib,
++        const ggml_tensor * op,
++        bool    has_mask,
++        bool    has_sinks,
++        bool    has_scap) {
++    assert(op->op == GGML_OP_FLASH_ATTN_EXT);
++
++    char base[256];
++    char name[256];
++
++    const int32_t dk = (int32_t) op->src[1]->ne[0];
++    const int32_t dv = (int32_t) op->src[2]->ne[0];
++
++    snprintf(base, 256, "kernel_flash_attn_ext_sparse_tensor_%s_gqa8_dk%d_dv%d",
++            ggml_type_name(op->src[1]->type), dk, dv);
++    snprintf(name, 256, "%s_mask=%d_sink=%d_scap=%d", base, has_mask, has_sinks, has_scap);
++
++    ggml_metal_pipeline_with_params res = ggml_metal_library_get_pipeline(lib, name);
++    if (!res.pipeline) {
++        ggml_metal_cv_t cv = ggml_metal_cv_init();
++
++        ggml_metal_cv_set_bool(cv, has_mask,  FC_FLASH_ATTN_EXT_TENSOR + 0);
++        ggml_metal_cv_set_bool(cv, has_sinks, FC_FLASH_ATTN_EXT_TENSOR + 1);
++        ggml_metal_cv_set_bool(cv, false,     FC_FLASH_ATTN_EXT_TENSOR + 2);
++        ggml_metal_cv_set_bool(cv, has_scap,  FC_FLASH_ATTN_EXT_TENSOR + 3);
++
++        res = ggml_metal_library_compile_pipeline(lib, base, name, cv);
++
++        ggml_metal_cv_free(cv);
++    }
++
++    return res;
++}
++
+ ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_vec(
+         ggml_metal_library_t lib,
+         const ggml_tensor * op,
+diff --git a/ggml/src/ggml-metal/ggml-metal-device.h b/ggml/src/ggml-metal/ggml-metal-device.h
+index 32ac36e..0e26816 100644
+--- a/ggml/src/ggml-metal/ggml-metal-device.h
++++ b/ggml/src/ggml-metal/ggml-metal-device.h
+@@ -233,6 +233,13 @@ struct ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_att
+         ggml_metal_library_t lib,
+         const struct ggml_tensor * op);
+ 
++struct ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_sparse_tensor(
++        ggml_metal_library_t lib,
++        const struct ggml_tensor * op,
++        bool    has_mask,
++        bool    has_sinks,
++        bool    has_scap);
++
+ struct ggml_metal_pipeline_with_params ggml_metal_library_get_pipeline_flash_attn_ext_vec(
+         ggml_metal_library_t lib,
+         const struct ggml_tensor * op,
+diff --git a/ggml/src/ggml-metal/ggml-metal-ops.cpp b/ggml/src/ggml-metal/ggml-metal-ops.cpp
+index ed4a52f..0950953 100644
+--- a/ggml/src/ggml-metal/ggml-metal-ops.cpp
++++ b/ggml/src/ggml-metal/ggml-metal-ops.cpp
+@@ -3315,6 +3315,27 @@ int ggml_metal_op_add_id(ggml_metal_op_t ctx, int idx) {
+     return 1;
+ }
+ 
++#include <atomic>
++static std::atomic<uint64_t> g_fa_sparse_tensor_count{0};
++static std::atomic<uint64_t> g_fa_vec_sparse_count{0};
++extern "C" uint64_t ggml_metal_fa_get_sparse_tensor_count(void) { return g_fa_sparse_tensor_count.load(std::memory_order_relaxed); }
++extern "C" uint64_t ggml_metal_fa_get_vec_sparse_count(void)    { return g_fa_vec_sparse_count.load(std::memory_order_relaxed); }
++static struct ggml_metal_fa_counter_printer {
++    ~ggml_metal_fa_counter_printer() {
++        const char * e = getenv("GGML_METAL_FA_COUNT");
++        if (e && atoi(e) > 0) {
++            fprintf(stderr, "[FA_DISPATCH_COUNT] sparse_tensor=%llu fa_vec_sparse=%llu\n",
++                (unsigned long long) g_fa_sparse_tensor_count.load(),
++                (unsigned long long) g_fa_vec_sparse_count.load());
++        }
++    }
++} g_fa_counter_printer;
++
++static inline void ggml_metal_count_fa_dispatch(bool is_st, bool is_sparse) {
++    if (is_st) g_fa_sparse_tensor_count.fetch_add(1, std::memory_order_relaxed);
++    else if (is_sparse) g_fa_vec_sparse_count.fetch_add(1, std::memory_order_relaxed);
++}
++
+ bool ggml_metal_op_flash_attn_ext_use_vec(const ggml_tensor * op) {
+     assert(op->op == GGML_OP_FLASH_ATTN_EXT);
+ 
+@@ -4341,6 +4362,79 @@ int ggml_metal_op_flash_attn_ext(ggml_metal_op_t ctx, int idx) {
+             ggml_metal_op_concurrency_reset(ctx);
+         }
+ 
++        // Prototype: GQA-8 sparse Flash Attention using Metal 4 TensorOps with on-chip Q4_0 dequantization.
++        // Strictly guarded to verified single-stream GQA-8 dk=dv=256 Q4_0 masked QSA configurations.
++        const char * env_st = getenv("GGML_METAL_FA_SPARSE_TENSOR");
++        const bool use_sparse_tensor = env_st && atoi(env_st) > 0 &&
++            use_sparse && props_dev->has_tensor &&
++            has_mask && !has_sinks && !has_bias && !has_scap && !has_rows &&
++            ne03 == 1 && ne13 == 1 && ne23 == 1 && ne33 == 1 && ne32 == 1 &&
++            op->src[1]->type == GGML_TYPE_Q4_0 && op->src[2]->type == GGML_TYPE_Q4_0 &&
++            ne00 == 256 && ne20 == 256 && ne12 > 0 && (ne02 % ne12) == 0 &&
++            (ne02 / ne12) == 8 && ne01 >= 16;
++
++        if (use_sparse_tensor) {
++            const int32_t ns10 = nb11_attn/nb10_attn;
++            const int32_t ns20 = nb21_attn/nb20_attn;
++
++            ggml_metal_kargs_flash_attn_ext_vec args = {
++                /*.ne01            =*/ ne01,
++                /*.ne02            =*/ ne02,
++                /*.ne03            =*/ ne03,
++                /*.nb01            =*/ nb01,
++                /*.nb02            =*/ nb02,
++                /*.nb03            =*/ nb03,
++                /*.ne11            =*/ n_kv_max_padded,
++                /*.ne_12_2         =*/ ne12,
++                /*.ne_12_3         =*/ ne13,
++                /*.ns10            =*/ ns10,
++                /*.nb11            =*/ nb11_attn,
++                /*.nb12            =*/ nb12_attn,
++                /*.nb13            =*/ nb13_attn,
++                /*.ns20            =*/ ns20,
++                /*.nb21            =*/ nb21_attn,
++                /*.nb22            =*/ nb22_attn,
++                /*.nb23            =*/ nb23_attn,
++                /*.ne31            =*/ ne31,
++                /*.ne32            =*/ ne32,
++                /*.ne33            =*/ ne33,
++                /*.nb31            =*/ nb31,
++                /*.nb32            =*/ nb32,
++                /*.nb33            =*/ nb33,
++                /*.ne1             =*/ ne1,
++                /*.ne2             =*/ ne2,
++                /*.ne3             =*/ ne3,
++                /*.scale           =*/ scale,
++                /*.max_bias        =*/ max_bias,
++                /*.m0              =*/ m0,
++                /*.m1              =*/ m1,
++                /*.n_head_log2     =*/ n_head_log2,
++                /*.logit_softcap   =*/ logit_softcap,
++                /*.n_kv_max_padded =*/ n_kv_max_padded,
++            };
++
++            auto pipeline = ggml_metal_library_get_pipeline_flash_attn_ext_sparse_tensor(lib, op, has_mask, has_sinks, has_scap);
++            const size_t smem = GGML_PAD((size_t)(8*256 + 32*256)*sizeof(ggml_fp16_t) + 8*32*sizeof(float) + 8*32*sizeof(ggml_fp16_t) + 8*sizeof(float) + 32*sizeof(int32_t) + 16, 16);
++            GGML_ASSERT(smem <= props_dev->max_theadgroup_memory_size);
++
++            ggml_metal_encoder_set_pipeline(enc, pipeline);
++            ggml_metal_encoder_set_bytes   (enc, &args, sizeof(args), 0);
++            ggml_metal_encoder_set_buffer  (enc, bid_src0, 1);
++            ggml_metal_encoder_set_buffer  (enc, bid_k,    2);
++            ggml_metal_encoder_set_buffer  (enc, bid_v,    3);
++            ggml_metal_encoder_set_buffer  (enc, bid_src3, 4);
++            ggml_metal_encoder_set_buffer  (enc, bid_src4, 5);
++            ggml_metal_encoder_set_buffer  (enc, bid_idx,  6);
++            ggml_metal_encoder_set_buffer  (enc, bid_dst,  7);
++
++            ggml_metal_encoder_set_threadgroup_memory_size(enc, smem, 0);
++            ggml_metal_encoder_dispatch_threadgroups(enc, ne01, ne02/8, ne03, 32, 4, 1);
++            ggml_metal_count_fa_dispatch(true, true);
++            return 1;
++        }
++
++        ggml_metal_count_fa_dispatch(false, use_sparse);
++
+         // note: for simplicity assume the K is larger or equal than V
+         GGML_ASSERT(ne10 >= ne20);
+ 
+diff --git a/ggml/src/ggml-metal/kernels/fa_tensor.metal b/ggml/src/ggml-metal/kernels/fa_tensor.metal
+index 8fba8f6..d4eb06c 100644
+--- a/ggml/src/ggml-metal/kernels/fa_tensor.metal
++++ b/ggml/src/ggml-metal/kernels/fa_tensor.metal
+@@ -1,4 +1,5 @@
+ #include "common.h"
++#include "dequantize.h"
+ 
+ #ifdef GGML_METAL_HAS_TENSOR
+ 
+@@ -296,4 +297,261 @@ template [[host_name("kernel_flash_attn_ext_tensor_bf16_dk256_dv256")]] kernel f
+ template [[host_name("kernel_flash_attn_ext_tensor_bf16_dk512_dv512")]] kernel flash_attn_ext_tensor_t kernel_flash_attn_ext_tensor<bfloat, 512, 512, OP_FLASH_ATTN_EXT_TENSOR_NQPSG_LARGE>;
+ template [[host_name("kernel_flash_attn_ext_tensor_bf16_dk576_dv512")]] kernel flash_attn_ext_tensor_t kernel_flash_attn_ext_tensor<bfloat, 576, 512, OP_FLASH_ATTN_EXT_TENSOR_NQPSG_LARGE>;
+ 
++// GQA-grouped sparse Flash Attention using Metal 4 TensorOps (matmul2d) with on-chip Q4_0 KV dequantization.
++// Each threadgroup processes G consecutive GQA query heads for a single query token iq1 sharing one sparse
++// index list pidx[iq1][0..n_kv_max_padded-1] and one KV head ikv2. Complexity is O(min(n_kv, n_kv_max))
++// independent of context length, with zero extra device F16 KV scratch allocation.
++template<
++    short G,
++    short DK,
++    short DV,
++    short C   = 32,
++    short NSG = 4>
++kernel void kernel_flash_attn_ext_sparse_tensor_q4_0(
++        constant ggml_metal_kargs_flash_attn_ext_vec & args,
++        device const char * q,
++        device const char * k,
++        device const char * v,
++        device const char * mask,
++        device const char * sinks,
++        device const char * idx,
++        device       char * dst,
++        threadgroup  char * shmem [[threadgroup(0)]],
++        uint3  tgpig [[threadgroup_position_in_grid]],
++        ushort tiisg [[thread_index_in_simdgroup]],
++        ushort sgitg [[simdgroup_index_in_threadgroup]]) {
++    constexpr short NW = N_SIMDWIDTH;
++    constexpr short NT = NW * NSG;
++    constexpr short NQ = G / NSG;
++
++    static_assert(G % NSG == 0, "G must be divisible by NSG");
++    static_assert(C == NW,      "C must equal simdgroup width");
++    static_assert(DK % 32 == 0, "DK must be divisible by 32");
++    static_assert(DV % 32 == 0, "DV must be divisible by 32");
++
++    const int iq1      = tgpig[0];
++    const int ig       = tgpig[1];
++    const int iq3      = tgpig[2];
++    const int iq2_base = ig * G;
++
++    const short tiitg = sgitg * NW + tiisg;
++
++    threadgroup half  * sq    = (threadgroup half  *) shmem;             // [G, DK]
++    threadgroup half  * skv   = sq + G * DK;                             // [C, max(DK, DV)]
++    threadgroup float * ss    = (threadgroup float *) (skv + C * DK);    // [G, C]
++    threadgroup half  * sp    = (threadgroup half  *) (ss + G * C);      // [G, C]
++    threadgroup float * sr    = (threadgroup float *) (sp + G * C);      // [G]
++    threadgroup int   * spidx = (threadgroup int   *) (sr + G);          // [C]
++    threadgroup int   * sf    = spidx + C;                               // [NSG] single-writer per simdgroup
++
++    q += (uint64_t) iq1 * args.nb01 + (uint64_t) iq2_base * args.nb02 + (uint64_t) iq3 * args.nb03;
++    {
++        const int ikv2 = iq2_base / (args.ne02 / args.ne_12_2);
++        const int ikv3 = iq3 / (args.ne03 / args.ne_12_3);
++        k += (uint64_t) ikv2 * args.nb12 + (uint64_t) ikv3 * args.nb13;
++        v += (uint64_t) ikv2 * args.nb22 + (uint64_t) ikv3 * args.nb23;
++    }
++
++    const float qscale = FC_flash_attn_ext_tensor_has_scap ? 1.0f : args.scale;
++
++    for (int i = tiitg; i < G * (DK / 4); i += NT) {
++        const int h  = i / (DK / 4);
++        const int c4 = i % (DK / 4);
++        const float4 q4 = ((device const float4 *) (q + (uint64_t) h * args.nb02))[c4];
++        ((threadgroup half4 *) sq)[i] = (half4) (q4 * qscale);
++    }
++
++    // ne32 == 1 is guaranteed by host dispatch
++    device const half * pm   = (device const half *) (mask + (uint64_t) iq1 * args.nb31 + (uint64_t) (iq3 % args.ne33) * args.nb33);
++    device const int  * pidx = (device const int  *) idx +
++        ((int64_t) (iq3 % args.ne33) * args.ne32) * args.ne31 * args.n_kv_max_padded +
++        (int64_t) (iq1 % args.ne31) * args.n_kv_max_padded;
++
++    float M[NQ];
++    float S[NQ];
++    FOR_UNROLL (short jj = 0; jj < NQ; ++jj) {
++        M[jj] = -FLT_MAX / 2;
++        S[jj] = 0.0f;
++    }
++
++    auto tq  = tensor(sq,  dextents<int32_t, 2>(DK, G));
++    auto tk  = tensor(skv, dextents<int32_t, 2>(DK, C));
++    auto tv  = tensor(skv, dextents<int32_t, 2>(DV, C));
++    auto ts  = tensor(ss,  dextents<int32_t, 2>(C,  G));
++    auto tp  = tensor(sp,  dextents<int32_t, 2>(C,  G));
++
++    mpp::tensor_ops::matmul2d<
++        mpp::tensor_ops::matmul2d_descriptor(G, C, DK, false, true, false, mpp::tensor_ops::matmul2d_descriptor::mode::multiply),
++        execution_simdgroups<NSG>> mm_qk;
++
++    mpp::tensor_ops::matmul2d<
++        mpp::tensor_ops::matmul2d_descriptor(G, DV, C, false, false, false, mpp::tensor_ops::matmul2d_descriptor::mode::multiply_accumulate),
++        execution_simdgroups<NSG>> mm_pv;
++
++    auto co = mm_pv.template get_destination_cooperative_tensor<decltype(tp), decltype(tv), float>();
++    FOR_UNROLL (short i = 0; i < co.get_capacity(); ++i) {
++        if (co.is_valid_element(i)) {
++            co[i] = 0.0f;
++        }
++    }
++
++    if (tiisg == 0) {
++        sf[sgitg] = 0;
++    }
++
++    threadgroup_barrier(mem_flags::mem_threadgroup);
++
++    for (int ic = 0; ic < args.ne11; ic += C) {
++        if (tiitg < C) {
++            spidx[tiitg] = pidx[ic + tiitg];
++        }
++        if (tiisg == 0) {
++            sf[sgitg] = 0;
++        }
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++
++        // vec_idx packs all valid entries first and pads tail with -1
++        if (spidx[0] < 0) {
++            break;
++        }
++
++        // Dequantize C rows of Q4_0 K into skv [C, DK]
++        for (int i = tiitg; i < C * (DK / 16); i += NT) {
++            const int row     = i / (DK / 16);
++            const int col16   = i % (DK / 16);
++            const int blk_idx = col16 >> 1;
++            const short il    = col16 & 1;
++            const int i11     = spidx[row];
++            half4x4 vals;
++            if (i11 >= 0) {
++                device const block_q4_0 * pb = (device const block_q4_0 *) (k + (uint64_t) i11 * args.nb11) + blk_idx;
++                dequantize_q4_0(pb, il, vals);
++            } else {
++                vals = half4x4(0);
++            }
++            threadgroup half4 * d4 = (threadgroup half4 *) (skv + row * DK + col16 * 16);
++            d4[0] = vals[0];
++            d4[1] = vals[1];
++            d4[2] = vals[2];
++            d4[3] = vals[3];
++        }
++
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++
++        mm_qk.run(tq, tk, ts);
++
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++
++        const int i11_lane = spidx[tiisg];
++        const float mask_val = (FC_flash_attn_ext_tensor_has_mask && i11_lane >= 0) ? (float) pm[i11_lane] : 0.0f;
++
++        FOR_UNROLL (short jj = 0; jj < NQ; ++jj) {
++            const short j = jj * NSG + sgitg;
++
++            float s = (i11_lane >= 0) ? ss[j * C + tiisg] : -INFINITY;
++
++            if (i11_lane >= 0) {
++                if (FC_flash_attn_ext_tensor_has_scap) {
++                    s = args.logit_softcap * precise::tanh(s * args.scale);
++                }
++                if (FC_flash_attn_ext_tensor_has_mask) {
++                    s += mask_val;
++                }
++            }
++
++            const float m = simd_max(max(M[jj], s));
++
++            float ms = 1.0f;
++            if (m > M[jj] + 8.0f) {
++                ms    = exp(M[jj] - m);
++                M[jj] = m;
++                if (tiisg == 0) {
++                    sf[sgitg] = 1;
++                }
++            }
++
++            const half p = (half) exp(s - M[jj]);
++            sp[j * C + tiisg] = p;
++
++            S[jj] = S[jj] * ms + simd_sum((float) p);
++
++            if (tiisg == 0) {
++                sr[j] = ms;
++            }
++        }
++
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++
++        int any_rescale = 0;
++        FOR_UNROLL (short sg = 0; sg < NSG; ++sg) {
++            any_rescale |= sf[sg];
++        }
++        if (any_rescale) {
++            FOR_UNROLL (short i = 0; i < co.get_capacity(); ++i) {
++                if (co.is_valid_element(i)) {
++                    co[i] *= sr[co.get_multidimensional_index(i)[1]];
++                }
++            }
++        }
++
++        // Dequantize C rows of Q4_0 V into skv [C, DV]
++        for (int i = tiitg; i < C * (DV / 16); i += NT) {
++            const int row     = i / (DV / 16);
++            const int col16   = i % (DV / 16);
++            const int blk_idx = col16 >> 1;
++            const short il    = col16 & 1;
++            const int i11     = spidx[row];
++            half4x4 vals;
++            if (i11 >= 0) {
++                device const block_q4_0 * pb = (device const block_q4_0 *) (v + (uint64_t) i11 * args.nb21) + blk_idx;
++                dequantize_q4_0(pb, il, vals);
++            } else {
++                vals = half4x4(0);
++            }
++            threadgroup half4 * d4 = (threadgroup half4 *) (skv + row * DV + col16 * 16);
++            d4[0] = vals[0];
++            d4[1] = vals[1];
++            d4[2] = vals[2];
++            d4[3] = vals[3];
++        }
++
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++
++        mm_pv.run(tp, tv, co);
++
++        threadgroup_barrier(mem_flags::mem_threadgroup);
++    }
++
++    FOR_UNROLL (short jj = 0; jj < NQ; ++jj) {
++        const short j = jj * NSG + sgitg;
++        float ms = 1.0f;
++        if (FC_flash_attn_ext_tensor_has_sinks) {
++            const float s = ((device const float *) sinks)[iq2_base + j];
++            const float m = max(M[jj], s);
++            ms    = exp(M[jj] - m);
++            S[jj] = S[jj] * ms + exp(s - m);
++        }
++        if (tiisg == 0) {
++            sr[j] = S[jj] == 0.0f ? 0.0f : ms / S[jj];
++        }
++    }
++
++    threadgroup_barrier(mem_flags::mem_threadgroup);
++
++    FOR_UNROLL (short i = 0; i < co.get_capacity(); ++i) {
++        if (co.is_valid_element(i)) {
++            co[i] *= sr[co.get_multidimensional_index(i)[1]];
++        }
++    }
++
++    // dst layout: [DV, ne1 (n_head), ne2 (n_tokens), ne3 (n_stream)]
++    // G consecutive GQA heads for query token iq1 are contiguous with row stride DV.
++    device float * pdst = (device float *) dst + ((uint64_t) iq3 * args.ne2 * args.ne1 + iq2_base + (uint64_t) iq1 * args.ne1) * DV;
++    auto td = tensor(pdst, dextents<int32_t, 2>(DV, G), array<int, 2>({1, DV}));
++    co.store(td);
++}
++
++typedef decltype(kernel_flash_attn_ext_sparse_tensor_q4_0<8, 256, 256>) flash_attn_ext_sparse_tensor_t;
++template [[host_name("kernel_flash_attn_ext_sparse_tensor_q4_0_gqa8_dk256_dv256")]] kernel flash_attn_ext_sparse_tensor_t kernel_flash_attn_ext_sparse_tensor_q4_0<8, 256, 256>;
++
+ #endif // GGML_METAL_HAS_TENSOR
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index e88a12e..4d586a7 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -504,8 +504,11 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+     // make sure hc_init is in the same graph split as the first layer (-sm tensor)
+     ggml_build_forward_expand(gf, res_hc);
+ 
++    // The Qwen4-35B-A3B draft uses the mixed attention input.
++    const bool capture_attn_mix = model.type == LLM_TYPE_35B_A3B;
+     for (int il = 0; il < n_layer; ++il) {
+-        if ((size_t) il < cparams.embeddings_layer_inp.size() && cparams.embeddings_layer_inp[il]) {
++        const bool capture_layer = (size_t) il < cparams.embeddings_layer_inp.size() && cparams.embeddings_layer_inp[il];
++        if (capture_layer && !capture_attn_mix) {
+             res->t_layer_inp[il] = hc_stream_mean(ctx0, res_hc);
+             cb(res->t_layer_inp[il], "layer_inp", il);
+             ggml_build_forward_expand(gf, res->t_layer_inp[il]);
+@@ -523,6 +526,10 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+                 model.layers[il].hc_attn_down_inject,
+                 il);
+         ggml_tensor * cur = attn_mix.cur;
++        if (capture_layer && capture_attn_mix) {
++            res->t_layer_inp[il] = cur;
++            cb(cur, "layer_inp", il);
++        }
+ 
+         ggml_build_forward_expand(gf, cur);
+ 

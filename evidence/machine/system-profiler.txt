@@ -1,0 +1,14 @@
+      Model Name: MacBook Air
+      Model Identifier: Mac17,4
+      Chip: Apple M5
+      Total Number of Cores: 10 (4 Super and 6 Efficiency)
+      Memory: 24 GB
+      Chipset Model: Apple M5
+      Total Number of Cores: 10
+      Metal Support: Metal 4
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+hw.model: Mac17,4
+hw.memsize: 25769803776
+arm64

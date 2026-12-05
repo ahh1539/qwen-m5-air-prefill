@@ -1,0 +1,41 @@
+{
+  "corpus_sha256": "ac3fbc6b16bf18cbc76fd022c1d9ff1b1c4484587815ea6a882b9c7731b2277a",
+  "rows": [
+    {
+      "rep": "r1",
+      "config": "st1_ctrl",
+      "prompt_n": 32768,
+      "prompt_tps": 595.44,
+      "pred_n": 128,
+      "pred_tps": 57.35,
+      "uuid": "6f0924ec02c2423c8f5eb75e7dcc7484"
+    },
+    {
+      "rep": "r1",
+      "config": "st1_swaskip",
+      "prompt_n": 32768,
+      "prompt_tps": 610.66,
+      "pred_n": 128,
+      "pred_tps": 57.78,
+      "uuid": "6f0924ec02c2423c8f5eb75e7dcc7484"
+    },
+    {
+      "rep": "r2",
+      "config": "st1_swaskip",
+      "prompt_n": 32768,
+      "prompt_tps": 608.69,
+      "pred_n": 128,
+      "pred_tps": 57.4,
+      "uuid": "badd9557a16e4274aededc060619fdee"
+    },
+    {
+      "rep": "r2",
+      "config": "st1_ctrl",
+      "prompt_n": 32768,
+      "prompt_tps": 593.17,
+      "pred_n": 128,
+      "pred_tps": 57.83,
+      "uuid": "badd9557a16e4274aededc060619fdee"
+    }
+  ]
+}

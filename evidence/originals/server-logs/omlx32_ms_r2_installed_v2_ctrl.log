@@ -1,0 +1,93 @@
+[0.084570s] I srv  llama_server: initializing ...
+[0.084577s] I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+[0.085431s] I srv  init_listene: The UI is disabled
+[0.085433s] I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+[0.085832s] W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+[0.088788s] I srv    load_model: loading model 'models/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf'
+[0.190686s] W model has unused tensor blk.40.hc_attn_norm.weight (size = 32768 bytes) -- ignoring
+[0.190691s] W model has unused tensor blk.40.hc_attn_up.weight (size = 1179648 bytes) -- ignoring
+[0.190701s] W model has unused tensor blk.40.hc_attn_down_inject.weight (size = 1198080 bytes) -- ignoring
+[0.190723s] W model has unused tensor blk.40.hc_ffn_norm.weight (size = 32768 bytes) -- ignoring
+[0.190725s] W model has unused tensor blk.40.hc_ffn_up.weight (size = 1179648 bytes) -- ignoring
+[0.190732s] W model has unused tensor blk.40.hc_ffn_down_inject.weight (size = 1198080 bytes) -- ignoring
+[0.190762s] W model has unused tensor blk.40.attn_q.weight (size = 9437184 bytes) -- ignoring
+[0.190771s] W model has unused tensor blk.40.attn_k.weight (size = 589824 bytes) -- ignoring
+[0.190780s] W model has unused tensor blk.40.attn_v.weight (size = 589824 bytes) -- ignoring
+[0.190792s] W model has unused tensor blk.40.attn_output.weight (size = 4718592 bytes) -- ignoring
+[0.190799s] W model has unused tensor blk.40.attn_q_norm.weight (size = 1024 bytes) -- ignoring
+[0.190801s] W model has unused tensor blk.40.attn_k_norm.weight (size = 1024 bytes) -- ignoring
+[0.190803s] W model has unused tensor blk.40.indexer.q_proj.weight (size = 2097152 bytes) -- ignoring
+[0.190811s] W model has unused tensor blk.40.indexer.k_proj.weight (size = 524288 bytes) -- ignoring
+[0.190819s] W model has unused tensor blk.40.indexer.q_norm.weight (size = 512 bytes) -- ignoring
+[0.190821s] W model has unused tensor blk.40.indexer.k_norm.weight (size = 512 bytes) -- ignoring
+[0.190823s] W model has unused tensor blk.40.ffn_gate_inp.weight (size = 2097152 bytes) -- ignoring
+[0.190831s] W model has unused tensor blk.40.ffn_down_exps.weight (size = 150994944 bytes) -- ignoring
+[0.190845s] W model has unused tensor blk.40.ffn_gate_exps.weight (size = 150994944 bytes) -- ignoring
+[0.190854s] W model has unused tensor blk.40.ffn_up_exps.weight (size = 150994944 bytes) -- ignoring
+[0.190865s] W model has unused tensor blk.40.ffn_gate_inp_shexp.weight (size = 8192 bytes) -- ignoring
+[0.190874s] W model has unused tensor blk.40.ffn_gate_shexp.weight (size = 589824 bytes) -- ignoring
+[0.190881s] W model has unused tensor blk.40.ffn_up_shexp.weight (size = 589824 bytes) -- ignoring
+[0.190889s] W model has unused tensor blk.40.ffn_down_shexp.weight (size = 589824 bytes) -- ignoring
+[0.190897s] W model has unused tensor blk.40.nextn.eh_proj.weight (size = 4718592 bytes) -- ignoring
+[0.190906s] W model has unused tensor blk.40.nextn.enorm.weight (size = 8192 bytes) -- ignoring
+[0.190909s] W model has unused tensor blk.40.nextn.hnorm.weight (size = 32768 bytes) -- ignoring
+[0.190912s] W model has unused tensor blk.40.nextn.hc_head_norm.weight (size = 32768 bytes) -- ignoring
+[0.190914s] W model has unused tensor blk.40.nextn.hc_head_down.weight (size = 1179648 bytes) -- ignoring
+[0.190922s] W model has unused tensor blk.40.nextn.hc_head_up.weight (size = 1179648 bytes) -- ignoring
+[0.973824s] I cmn          init: llama threadpool init, n_threads = 4
+[1.028932s] I common_speculative_init_result: loading draft model 'models/Qwen4-35B-A3B-DFlash2-Q8_0.gguf'
+[1.185372s] W load_hparams: Qwen-VL models require at minimum 1024 image tokens to function correctly on grounding tasks
+[1.185375s] W load_hparams: if you encounter problems with accuracy, try adding --image-min-tokens 1024
+[1.185375s] W load_hparams: more info: https://github.com/ggml-org/llama.cpp/issues/16842
+
+[1.628946s] I srv    load_model: loaded multimodal model, 'models/mmproj-F16.gguf'
+[1.628952s] I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 163840, kv_unified = 'false'
+[1.629027s] I common_speculative_impl_draft_dflash: adding speculative implementation 'draft-dflash2'
+[1.629027s] I common_speculative_impl_draft_dflash: - n_max=3, n_min=0, p_min=0.00
+[1.629028s] I common_speculative_impl_draft_dflash: - block_size=8, mask_token_id=248077, n_extract=5
+[1.630134s] I init: DFlash target features via device buffer
+[1.656373s] W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+[1.656384s] I srv  server_run_i: model loaded
+[1.656453s] I srv  server_on_li: listening on http://localhost:19877
+[1.779853s] I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[1.779888s] I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[6.880554s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   3072, progress = 0.09, t =   4.30 s / 713.63 tokens per second
+[8.548836s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   4096, progress = 0.12, t =   5.96 s / 687.22 tokens per second
+[10.189570s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   5120, progress = 0.16, t =   7.60 s / 673.66 tokens per second
+[11.856271s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   6144, progress = 0.19, t =   9.26 s / 663.64 tokens per second
+[13.529815s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   7168, progress = 0.22, t =  10.93 s / 655.86 tokens per second
+[15.187874s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   8192, progress = 0.25, t =  12.60 s / 650.09 tokens per second
+[16.888174s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =   9216, progress = 0.28, t =  14.28 s / 645.47 tokens per second
+[18.571661s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  10240, progress = 0.31, t =  15.97 s / 641.08 tokens per second
+[20.286543s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  11264, progress = 0.34, t =  17.68 s / 637.06 tokens per second
+[21.986329s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  12288, progress = 0.38, t =  19.39 s / 633.65 tokens per second
+[23.670091s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  13312, progress = 0.41, t =  21.06 s / 631.99 tokens per second
+[25.354002s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  14336, progress = 0.44, t =  22.74 s / 630.52 tokens per second
+[27.049011s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  15360, progress = 0.47, t =  24.44 s / 628.42 tokens per second
+[28.764078s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  16384, progress = 0.50, t =  26.14 s / 626.67 tokens per second
+[30.480287s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  17408, progress = 0.53, t =  27.86 s / 624.80 tokens per second
+[32.180466s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  18432, progress = 0.56, t =  29.56 s / 623.60 tokens per second
+[33.909236s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  19456, progress = 0.59, t =  31.29 s / 621.85 tokens per second
+[35.641238s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  20480, progress = 0.62, t =  33.02 s / 620.21 tokens per second
+[37.344854s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  21504, progress = 0.66, t =  34.74 s / 619.00 tokens per second
+[39.091241s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  22528, progress = 0.69, t =  36.47 s / 617.76 tokens per second
+[40.810836s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  23552, progress = 0.72, t =  38.19 s / 616.65 tokens per second
+[42.550121s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  24576, progress = 0.75, t =  39.93 s / 615.41 tokens per second
+[44.292006s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  25600, progress = 0.78, t =  41.68 s / 614.18 tokens per second
+[46.042603s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  26624, progress = 0.81, t =  43.41 s / 613.32 tokens per second
+[47.765782s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  27648, progress = 0.84, t =  45.13 s / 612.61 tokens per second
+[49.514726s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  28672, progress = 0.88, t =  46.88 s / 611.62 tokens per second
+[51.264099s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  29696, progress = 0.91, t =  48.63 s / 610.64 tokens per second
+[53.000607s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  30720, progress = 0.94, t =  50.38 s / 609.71 tokens per second
+[54.732125s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  31744, progress = 0.97, t =  52.10 s / 609.32 tokens per second
+[55.590580s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  32252, progress = 0.98, t =  52.97 s / 608.92 tokens per second
+[56.512400s] I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =  32764, progress = 1.00, t =  53.88 s / 608.08 tokens per second
+[59.260510s] I slot print_timing: id  0 | task 0 | prompt eval time =   54796.38 ms / 32768 tokens (    1.67 ms per token,   598.00 tokens per second)
+[59.260513s] I slot print_timing: id  0 | task 0 |        eval time =    2684.20 ms /   128 tokens (   21.14 ms per token,    47.31 tokens per second)
+[59.260514s] I slot print_timing: id  0 | task 0 |       total time =   57480.58 ms / 32896 tokens
+[59.260514s] I slot print_timing: id  0 | task 0 |    graphs reused =         48
+[59.260514s] I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[59.260518s] I slot print_timing: id  0 | task 0 | draft acceptance = 0.51678 (   77 accepted /   149 generated), mean len =  2.54
+[59.262566s] I slot      release: id  0 | task 0 | stop processing: n_tokens = 32895, truncated = 0
+[59.266940s] I srv    operator(): operator(): cleaning up before exit...
+[FA_DISPATCH_COUNT] sparse_tensor=640 fa_vec_sparse=520

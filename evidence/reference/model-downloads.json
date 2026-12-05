@@ -1,0 +1,22 @@
+{
+  "Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf": {
+    "bytes": 14020075616,
+    "sha256": "532ceb5d5b32f90d3a75abc52d574440c1eef7bc4b8c32449e26bd33865157fc",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00001-of-00002.gguf"
+  },
+  "Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf": {
+    "bytes": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c/UD-IQ2_S/Qwen4-35B-A3B-UD-IQ2_S-00002-of-00002.gguf"
+  },
+  "mmproj-F16.gguf": {
+    "bytes": 899283200,
+    "sha256": "3805de49141d2695d7d399ec67766b9f9d9b5f7b00050c1f3e78b3793be77ac6",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/85a51187d937d87d799be9a10fa30732ee31432c/mmproj-F16.gguf"
+  },
+  "Qwen4-35B-A3B-DFlash2-Q8_0.gguf": {
+    "bytes": 431124128,
+    "sha256": "7a6e254e55add62e4b346d1ba40b6c87f0fdeafe2183fe22cfa4b929e36f81a9",
+    "url": "https://huggingface.co/dzannotti/Qwen4-35B-A3B-DFlash2-GGUF/resolve/cfeef2476d79442f79b58afd85beabdc940724e8/Qwen4-35B-A3B-DFlash2-Q8_0.gguf"
+  }
+}

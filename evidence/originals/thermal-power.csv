@@ -1,0 +1,7 @@
+rep,config,wall_128_s,telem_dt_s,gpu_only_j,prefill_gpu_j,gpu_avg_w,max_therm,swap_delta_mb,peak_rss_gib
+r1,installed_v2_ctrl,56.476,56.29,903.81,867.87,16.06,0,0.0,15.46
+r1,cand_st2_ACDEFHIJ,49.852,49.57,795.27,764.64,16.04,0,0.0,15.45
+r2,cand_st2_ACDEFHIJ,50.329,50.28,811.58,768.22,16.14,0,0.0,15.42
+r2,installed_v2_ctrl,57.489,57.19,927.54,888.65,16.22,0,0.0,15.56
+r3,installed_v2_ctrl,56.659,56.45,918.12,888.07,16.27,0,0.0,15.5
+r3,cand_st2_ACDEFHIJ,49.844,49.52,803.85,773.74,16.23,0,0.0,15.49

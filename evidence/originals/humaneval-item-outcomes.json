@@ -1,0 +1,2100 @@
+{
+  "UD-IQ2_S": {
+    "context_capacity": 65536,
+    "matched_100": {
+      "n": 100,
+      "passed": 93,
+      "wilson_95_ci": [
+        0.8625,
+        0.9657
+      ],
+      "oq4e_ref_passed": 93,
+      "oq4e_ref_ci": [
+        0.8625,
+        0.9657
+      ],
+      "delta_vs_oq4e": 0,
+      "both_pass": 91,
+      "ours_only_n": 2,
+      "oq4e_only_n": 2,
+      "both_fail_n": 5,
+      "mcnemar_exact_p": 1.0,
+      "ours_only_ids": [
+        "HumanEval/26",
+        "HumanEval/10"
+      ],
+      "oq4e_only_ids": [
+        "HumanEval/129",
+        "HumanEval/101"
+      ],
+      "both_fail_ids": [
+        "HumanEval/50",
+        "HumanEval/93",
+        "HumanEval/125",
+        "HumanEval/9",
+        "HumanEval/120"
+      ]
+    },
+    "full_set": {
+      "n": 164,
+      "passed": 149,
+      "wilson_95_ci": [
+        0.8546,
+        0.9438
+      ],
+      "failed_ids": [
+        "HumanEval/129",
+        "HumanEval/50",
+        "HumanEval/93",
+        "HumanEval/125",
+        "HumanEval/9",
+        "HumanEval/101",
+        "HumanEval/120",
+        "HumanEval/32",
+        "HumanEval/38",
+        "HumanEval/75",
+        "HumanEval/83",
+        "HumanEval/91",
+        "HumanEval/127",
+        "HumanEval/132",
+        "HumanEval/145"
+      ]
+    },
+    "items": [
+      {
+        "id": "HumanEval/163",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 164
+      },
+      {
+        "id": "HumanEval/28",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 65
+      },
+      {
+        "id": "HumanEval/6",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 205
+      },
+      {
+        "id": "HumanEval/70",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 208
+      },
+      {
+        "id": "HumanEval/62",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 136
+      },
+      {
+        "id": "HumanEval/57",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 147
+      },
+      {
+        "id": "HumanEval/35",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 97
+      },
+      {
+        "id": "HumanEval/26",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 118
+      },
+      {
+        "id": "HumanEval/139",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 157
+      },
+      {
+        "id": "HumanEval/22",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 105
+      },
+      {
+        "id": "HumanEval/151",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 175
+      },
+      {
+        "id": "HumanEval/108",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 196
+      },
+      {
+        "id": "HumanEval/8",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 156
+      },
+      {
+        "id": "HumanEval/7",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 107
+      },
+      {
+        "id": "HumanEval/23",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 53
+      },
+      {
+        "id": "HumanEval/55",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 97
+      },
+      {
+        "id": "HumanEval/59",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 137
+      },
+      {
+        "id": "HumanEval/129",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 621
+      },
+      {
+        "id": "HumanEval/161",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 163
+      },
+      {
+        "id": "HumanEval/143",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 252
+      },
+      {
+        "id": "HumanEval/50",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 69
+      },
+      {
+        "id": "HumanEval/155",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 174
+      },
+      {
+        "id": "HumanEval/107",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 310
+      },
+      {
+        "id": "HumanEval/56",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 154
+      },
+      {
+        "id": "HumanEval/114",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 165
+      },
+      {
+        "id": "HumanEval/71",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 205
+      },
+      {
+        "id": "HumanEval/1",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 203
+      },
+      {
+        "id": "HumanEval/40",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 241
+      },
+      {
+        "id": "HumanEval/152",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 257
+      },
+      {
+        "id": "HumanEval/87",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 74
+      },
+      {
+        "id": "HumanEval/138",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 93
+      },
+      {
+        "id": "HumanEval/39",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 249
+      },
+      {
+        "id": "HumanEval/148",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 124
+      },
+      {
+        "id": "HumanEval/86",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 159
+      },
+      {
+        "id": "HumanEval/156",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 265
+      },
+      {
+        "id": "HumanEval/149",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 231
+      },
+      {
+        "id": "HumanEval/97",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/12",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 146
+      },
+      {
+        "id": "HumanEval/45",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 60
+      },
+      {
+        "id": "HumanEval/135",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 146
+      },
+      {
+        "id": "HumanEval/44",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 157
+      },
+      {
+        "id": "HumanEval/77",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/33",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 227
+      },
+      {
+        "id": "HumanEval/103",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 63
+      },
+      {
+        "id": "HumanEval/5",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/93",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 124
+      },
+      {
+        "id": "HumanEval/58",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 142
+      },
+      {
+        "id": "HumanEval/68",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 92
+      },
+      {
+        "id": "HumanEval/15",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 92
+      },
+      {
+        "id": "HumanEval/48",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 87
+      },
+      {
+        "id": "HumanEval/10",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 176
+      },
+      {
+        "id": "HumanEval/160",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 259
+      },
+      {
+        "id": "HumanEval/37",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 189
+      },
+      {
+        "id": "HumanEval/106",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 96
+      },
+      {
+        "id": "HumanEval/80",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 198
+      },
+      {
+        "id": "HumanEval/79",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 170
+      },
+      {
+        "id": "HumanEval/46",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 266
+      },
+      {
+        "id": "HumanEval/73",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 210
+      },
+      {
+        "id": "HumanEval/24",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 86
+      },
+      {
+        "id": "HumanEval/90",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 153
+      },
+      {
+        "id": "HumanEval/153",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 373
+      },
+      {
+        "id": "HumanEval/119",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 260
+      },
+      {
+        "id": "HumanEval/84",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 180
+      },
+      {
+        "id": "HumanEval/29",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 102
+      },
+      {
+        "id": "HumanEval/98",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 125
+      },
+      {
+        "id": "HumanEval/111",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 237
+      },
+      {
+        "id": "HumanEval/113",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 260
+      },
+      {
+        "id": "HumanEval/100",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 177
+      },
+      {
+        "id": "HumanEval/126",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 323
+      },
+      {
+        "id": "HumanEval/142",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 241
+      },
+      {
+        "id": "HumanEval/157",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 152
+      },
+      {
+        "id": "HumanEval/117",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 267
+      },
+      {
+        "id": "HumanEval/81",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 505
+      },
+      {
+        "id": "HumanEval/141",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 372
+      },
+      {
+        "id": "HumanEval/20",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 281
+      },
+      {
+        "id": "HumanEval/47",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 145
+      },
+      {
+        "id": "HumanEval/125",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 79
+      },
+      {
+        "id": "HumanEval/146",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 198
+      },
+      {
+        "id": "HumanEval/85",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 88
+      },
+      {
+        "id": "HumanEval/34",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 87
+      },
+      {
+        "id": "HumanEval/82",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/9",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/122",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 183
+      },
+      {
+        "id": "HumanEval/21",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 162
+      },
+      {
+        "id": "HumanEval/116",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 199
+      },
+      {
+        "id": "HumanEval/31",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 196
+      },
+      {
+        "id": "HumanEval/89",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 189
+      },
+      {
+        "id": "HumanEval/147",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 398
+      },
+      {
+        "id": "HumanEval/94",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/101",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/133",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 186
+      },
+      {
+        "id": "HumanEval/162",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 119
+      },
+      {
+        "id": "HumanEval/41",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 163
+      },
+      {
+        "id": "HumanEval/150",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 144
+      },
+      {
+        "id": "HumanEval/96",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 254
+      },
+      {
+        "id": "HumanEval/4",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 146
+      },
+      {
+        "id": "HumanEval/136",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 212
+      },
+      {
+        "id": "HumanEval/51",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 158
+      },
+      {
+        "id": "HumanEval/74",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 269
+      },
+      {
+        "id": "HumanEval/120",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 35
+      },
+      {
+        "id": "HumanEval/0",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 168
+      },
+      {
+        "id": "HumanEval/2",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 98
+      },
+      {
+        "id": "HumanEval/3",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 52
+      },
+      {
+        "id": "HumanEval/11",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 108
+      },
+      {
+        "id": "HumanEval/13",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 95
+      },
+      {
+        "id": "HumanEval/14",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 79
+      },
+      {
+        "id": "HumanEval/16",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 81
+      },
+      {
+        "id": "HumanEval/17",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 204
+      },
+      {
+        "id": "HumanEval/18",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 152
+      },
+      {
+        "id": "HumanEval/19",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 211
+      },
+      {
+        "id": "HumanEval/25",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 197
+      },
+      {
+        "id": "HumanEval/27",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 65
+      },
+      {
+        "id": "HumanEval/30",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/32",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 278
+      },
+      {
+        "id": "HumanEval/36",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/38",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 147
+      },
+      {
+        "id": "HumanEval/42",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 132
+      },
+      {
+        "id": "HumanEval/43",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 211
+      },
+      {
+        "id": "HumanEval/49",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 134
+      },
+      {
+        "id": "HumanEval/52",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 100
+      },
+      {
+        "id": "HumanEval/53",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 63
+      },
+      {
+        "id": "HumanEval/54",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 161
+      },
+      {
+        "id": "HumanEval/60",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 125
+      },
+      {
+        "id": "HumanEval/61",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 153
+      },
+      {
+        "id": "HumanEval/63",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 90
+      },
+      {
+        "id": "HumanEval/64",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 192
+      },
+      {
+        "id": "HumanEval/65",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/66",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/67",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 256
+      },
+      {
+        "id": "HumanEval/69",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 64
+      },
+      {
+        "id": "HumanEval/72",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 29
+      },
+      {
+        "id": "HumanEval/75",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 234
+      },
+      {
+        "id": "HumanEval/76",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 182
+      },
+      {
+        "id": "HumanEval/78",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 48
+      },
+      {
+        "id": "HumanEval/83",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 76
+      },
+      {
+        "id": "HumanEval/88",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 62
+      },
+      {
+        "id": "HumanEval/91",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/92",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 182
+      },
+      {
+        "id": "HumanEval/95",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 80
+      },
+      {
+        "id": "HumanEval/99",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 212
+      },
+      {
+        "id": "HumanEval/102",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 151
+      },
+      {
+        "id": "HumanEval/104",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/105",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 384
+      },
+      {
+        "id": "HumanEval/109",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 134
+      },
+      {
+        "id": "HumanEval/110",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 275
+      },
+      {
+        "id": "HumanEval/112",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 198
+      },
+      {
+        "id": "HumanEval/115",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 60
+      },
+      {
+        "id": "HumanEval/118",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 81
+      },
+      {
+        "id": "HumanEval/121",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 136
+      },
+      {
+        "id": "HumanEval/123",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 325
+      },
+      {
+        "id": "HumanEval/124",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 480
+      },
+      {
+        "id": "HumanEval/127",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 379
+      },
+      {
+        "id": "HumanEval/128",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 218
+      },
+      {
+        "id": "HumanEval/130",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 1111
+      },
+      {
+        "id": "HumanEval/131",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 138
+      },
+      {
+        "id": "HumanEval/132",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 299
+      },
+      {
+        "id": "HumanEval/134",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 105
+      },
+      {
+        "id": "HumanEval/137",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 213
+      },
+      {
+        "id": "HumanEval/140",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 229
+      },
+      {
+        "id": "HumanEval/144",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 218
+      },
+      {
+        "id": "HumanEval/145",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 169
+      },
+      {
+        "id": "HumanEval/154",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 166
+      },
+      {
+        "id": "HumanEval/158",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 141
+      },
+      {
+        "id": "HumanEval/159",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 335
+      }
+    ]
+  },
+  "UD-IQ3_XXS": {
+    "context_capacity": 65536,
+    "matched_100": {
+      "n": 100,
+      "passed": 91,
+      "wilson_95_ci": [
+        0.8377,
+        0.9519
+      ],
+      "oq4e_ref_passed": 93,
+      "oq4e_ref_ci": [
+        0.8625,
+        0.9657
+      ],
+      "delta_vs_oq4e": -2,
+      "both_pass": 89,
+      "ours_only_n": 2,
+      "oq4e_only_n": 4,
+      "both_fail_n": 5,
+      "mcnemar_exact_p": 0.6875,
+      "ours_only_ids": [
+        "HumanEval/26",
+        "HumanEval/125"
+      ],
+      "oq4e_only_ids": [
+        "HumanEval/129",
+        "HumanEval/97",
+        "HumanEval/103",
+        "HumanEval/101"
+      ],
+      "both_fail_ids": [
+        "HumanEval/50",
+        "HumanEval/93",
+        "HumanEval/10",
+        "HumanEval/9",
+        "HumanEval/120"
+      ]
+    },
+    "full_set": {
+      "n": 164,
+      "passed": 149,
+      "wilson_95_ci": [
+        0.8546,
+        0.9438
+      ],
+      "failed_ids": [
+        "HumanEval/129",
+        "HumanEval/50",
+        "HumanEval/97",
+        "HumanEval/103",
+        "HumanEval/93",
+        "HumanEval/10",
+        "HumanEval/9",
+        "HumanEval/101",
+        "HumanEval/120",
+        "HumanEval/32",
+        "HumanEval/38",
+        "HumanEval/91",
+        "HumanEval/127",
+        "HumanEval/132",
+        "HumanEval/145"
+      ]
+    },
+    "items": [
+      {
+        "id": "HumanEval/163",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 162
+      },
+      {
+        "id": "HumanEval/28",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 65
+      },
+      {
+        "id": "HumanEval/6",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 199
+      },
+      {
+        "id": "HumanEval/70",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 225
+      },
+      {
+        "id": "HumanEval/62",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 136
+      },
+      {
+        "id": "HumanEval/57",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 138
+      },
+      {
+        "id": "HumanEval/35",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 97
+      },
+      {
+        "id": "HumanEval/26",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 119
+      },
+      {
+        "id": "HumanEval/139",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 143
+      },
+      {
+        "id": "HumanEval/22",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 106
+      },
+      {
+        "id": "HumanEval/151",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 277
+      },
+      {
+        "id": "HumanEval/108",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 510
+      },
+      {
+        "id": "HumanEval/8",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 156
+      },
+      {
+        "id": "HumanEval/7",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 107
+      },
+      {
+        "id": "HumanEval/23",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 53
+      },
+      {
+        "id": "HumanEval/55",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 97
+      },
+      {
+        "id": "HumanEval/59",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 137
+      },
+      {
+        "id": "HumanEval/129",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 282
+      },
+      {
+        "id": "HumanEval/161",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 160
+      },
+      {
+        "id": "HumanEval/143",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 245
+      },
+      {
+        "id": "HumanEval/50",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 69
+      },
+      {
+        "id": "HumanEval/155",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 144
+      },
+      {
+        "id": "HumanEval/107",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 307
+      },
+      {
+        "id": "HumanEval/56",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 154
+      },
+      {
+        "id": "HumanEval/114",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 161
+      },
+      {
+        "id": "HumanEval/71",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 205
+      },
+      {
+        "id": "HumanEval/1",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 217
+      },
+      {
+        "id": "HumanEval/40",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 235
+      },
+      {
+        "id": "HumanEval/152",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 257
+      },
+      {
+        "id": "HumanEval/87",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 331
+      },
+      {
+        "id": "HumanEval/138",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 93
+      },
+      {
+        "id": "HumanEval/39",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 251
+      },
+      {
+        "id": "HumanEval/148",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 328
+      },
+      {
+        "id": "HumanEval/86",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 159
+      },
+      {
+        "id": "HumanEval/156",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 278
+      },
+      {
+        "id": "HumanEval/149",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 231
+      },
+      {
+        "id": "HumanEval/97",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/12",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 61
+      },
+      {
+        "id": "HumanEval/45",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 60
+      },
+      {
+        "id": "HumanEval/135",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 146
+      },
+      {
+        "id": "HumanEval/44",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 154
+      },
+      {
+        "id": "HumanEval/77",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 361
+      },
+      {
+        "id": "HumanEval/33",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 213
+      },
+      {
+        "id": "HumanEval/103",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 491
+      },
+      {
+        "id": "HumanEval/5",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/93",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 280
+      },
+      {
+        "id": "HumanEval/58",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 142
+      },
+      {
+        "id": "HumanEval/68",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 310
+      },
+      {
+        "id": "HumanEval/15",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 92
+      },
+      {
+        "id": "HumanEval/48",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 87
+      },
+      {
+        "id": "HumanEval/10",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 163
+      },
+      {
+        "id": "HumanEval/160",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 259
+      },
+      {
+        "id": "HumanEval/37",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 189
+      },
+      {
+        "id": "HumanEval/106",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 392
+      },
+      {
+        "id": "HumanEval/80",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 194
+      },
+      {
+        "id": "HumanEval/79",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 165
+      },
+      {
+        "id": "HumanEval/46",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 266
+      },
+      {
+        "id": "HumanEval/73",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 210
+      },
+      {
+        "id": "HumanEval/24",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 86
+      },
+      {
+        "id": "HumanEval/90",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 158
+      },
+      {
+        "id": "HumanEval/153",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 375
+      },
+      {
+        "id": "HumanEval/119",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 273
+      },
+      {
+        "id": "HumanEval/84",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 180
+      },
+      {
+        "id": "HumanEval/29",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 102
+      },
+      {
+        "id": "HumanEval/98",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 105
+      },
+      {
+        "id": "HumanEval/111",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 237
+      },
+      {
+        "id": "HumanEval/113",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 260
+      },
+      {
+        "id": "HumanEval/100",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 159
+      },
+      {
+        "id": "HumanEval/126",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 340
+      },
+      {
+        "id": "HumanEval/142",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 246
+      },
+      {
+        "id": "HumanEval/157",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 162
+      },
+      {
+        "id": "HumanEval/117",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 264
+      },
+      {
+        "id": "HumanEval/81",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 501
+      },
+      {
+        "id": "HumanEval/141",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 378
+      },
+      {
+        "id": "HumanEval/20",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 264
+      },
+      {
+        "id": "HumanEval/47",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 145
+      },
+      {
+        "id": "HumanEval/125",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 343
+      },
+      {
+        "id": "HumanEval/146",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 198
+      },
+      {
+        "id": "HumanEval/85",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 88
+      },
+      {
+        "id": "HumanEval/34",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 87
+      },
+      {
+        "id": "HumanEval/82",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/9",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 143
+      },
+      {
+        "id": "HumanEval/122",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 166
+      },
+      {
+        "id": "HumanEval/21",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 162
+      },
+      {
+        "id": "HumanEval/116",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 199
+      },
+      {
+        "id": "HumanEval/31",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 193
+      },
+      {
+        "id": "HumanEval/89",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 160
+      },
+      {
+        "id": "HumanEval/147",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 273
+      },
+      {
+        "id": "HumanEval/94",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 464
+      },
+      {
+        "id": "HumanEval/101",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/133",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 186
+      },
+      {
+        "id": "HumanEval/162",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 120
+      },
+      {
+        "id": "HumanEval/41",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 163
+      },
+      {
+        "id": "HumanEval/150",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 144
+      },
+      {
+        "id": "HumanEval/96",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 256
+      },
+      {
+        "id": "HumanEval/4",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 146
+      },
+      {
+        "id": "HumanEval/136",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 212
+      },
+      {
+        "id": "HumanEval/51",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 165
+      },
+      {
+        "id": "HumanEval/74",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 255
+      },
+      {
+        "id": "HumanEval/120",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 259
+      },
+      {
+        "id": "HumanEval/0",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 168
+      },
+      {
+        "id": "HumanEval/2",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 98
+      },
+      {
+        "id": "HumanEval/3",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 152
+      },
+      {
+        "id": "HumanEval/11",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 108
+      },
+      {
+        "id": "HumanEval/13",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 95
+      },
+      {
+        "id": "HumanEval/14",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 79
+      },
+      {
+        "id": "HumanEval/16",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 81
+      },
+      {
+        "id": "HumanEval/17",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 213
+      },
+      {
+        "id": "HumanEval/18",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 141
+      },
+      {
+        "id": "HumanEval/19",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 211
+      },
+      {
+        "id": "HumanEval/25",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 197
+      },
+      {
+        "id": "HumanEval/27",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 58
+      },
+      {
+        "id": "HumanEval/30",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/32",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 267
+      },
+      {
+        "id": "HumanEval/36",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 139
+      },
+      {
+        "id": "HumanEval/38",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 144
+      },
+      {
+        "id": "HumanEval/42",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 132
+      },
+      {
+        "id": "HumanEval/43",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 211
+      },
+      {
+        "id": "HumanEval/49",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 134
+      },
+      {
+        "id": "HumanEval/52",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 100
+      },
+      {
+        "id": "HumanEval/53",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 63
+      },
+      {
+        "id": "HumanEval/54",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 161
+      },
+      {
+        "id": "HumanEval/60",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 125
+      },
+      {
+        "id": "HumanEval/61",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 153
+      },
+      {
+        "id": "HumanEval/63",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 234
+      },
+      {
+        "id": "HumanEval/64",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 193
+      },
+      {
+        "id": "HumanEval/65",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 127
+      },
+      {
+        "id": "HumanEval/66",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 140
+      },
+      {
+        "id": "HumanEval/67",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 258
+      },
+      {
+        "id": "HumanEval/69",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 219
+      },
+      {
+        "id": "HumanEval/72",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 254
+      },
+      {
+        "id": "HumanEval/75",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 214
+      },
+      {
+        "id": "HumanEval/76",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 191
+      },
+      {
+        "id": "HumanEval/78",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 364
+      },
+      {
+        "id": "HumanEval/83",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 226
+      },
+      {
+        "id": "HumanEval/88",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 260
+      },
+      {
+        "id": "HumanEval/91",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/92",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 184
+      },
+      {
+        "id": "HumanEval/95",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 251
+      },
+      {
+        "id": "HumanEval/99",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 212
+      },
+      {
+        "id": "HumanEval/102",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 151
+      },
+      {
+        "id": "HumanEval/104",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 149
+      },
+      {
+        "id": "HumanEval/105",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 398
+      },
+      {
+        "id": "HumanEval/109",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 425
+      },
+      {
+        "id": "HumanEval/110",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 275
+      },
+      {
+        "id": "HumanEval/112",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 198
+      },
+      {
+        "id": "HumanEval/115",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 60
+      },
+      {
+        "id": "HumanEval/118",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 251
+      },
+      {
+        "id": "HumanEval/121",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 307
+      },
+      {
+        "id": "HumanEval/123",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 317
+      },
+      {
+        "id": "HumanEval/124",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 473
+      },
+      {
+        "id": "HumanEval/127",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 383
+      },
+      {
+        "id": "HumanEval/128",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 207
+      },
+      {
+        "id": "HumanEval/130",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 574
+      },
+      {
+        "id": "HumanEval/131",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 138
+      },
+      {
+        "id": "HumanEval/132",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 607
+      },
+      {
+        "id": "HumanEval/134",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 568
+      },
+      {
+        "id": "HumanEval/137",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 213
+      },
+      {
+        "id": "HumanEval/140",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 229
+      },
+      {
+        "id": "HumanEval/144",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 218
+      },
+      {
+        "id": "HumanEval/145",
+        "passed": false,
+        "finish_reason": "stop",
+        "pred_n": 162
+      },
+      {
+        "id": "HumanEval/154",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 569
+      },
+      {
+        "id": "HumanEval/158",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 141
+      },
+      {
+        "id": "HumanEval/159",
+        "passed": true,
+        "finish_reason": "stop",
+        "pred_n": 309
+      }
+    ]
+  }
+}

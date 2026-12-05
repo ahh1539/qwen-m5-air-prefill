@@ -1,0 +1,107 @@
+{
+  "quant": "UD-IQ2_S",
+  "ctx_size": 98304,
+  "load_s": 4.39,
+  "vm_stat": {
+    "load_swapouts_delta": 0,
+    "load_pageouts_delta": 139,
+    "req_swapouts_delta": 0,
+    "req_pageouts_delta": 435,
+    "total_swapouts_delta": 0,
+    "total_pageouts_delta": 574,
+    "total_swapins_delta": 3843
+  },
+  "swap_sysctl_mib": {
+    "pre_load": 3495.5,
+    "post_load": 3495.5,
+    "post_req": 3447.5,
+    "load_delta": 0.0,
+    "req_delta": -48.0,
+    "total_delta": -48.0
+  },
+  "mem_free_pct": {
+    "pre_load": 87,
+    "post_load": 21,
+    "post_req": 15
+  },
+  "telem_load_plus_req": {
+    "samples": 504,
+    "cum_dt_s": 130.59,
+    "gpu_only_j": 1997.4,
+    "gpu_avg_w": 15.3,
+    "max_therm": 0,
+    "peak_rss_gib": 15.75,
+    "sampled_swap_start_mb": 3495.5,
+    "sampled_swap_peak_mb": 3495.5,
+    "sampled_swap_delta_mb": 0.0
+  },
+  "backend_observed": {
+    "prompt_n_total": 75957,
+    "opencode_system_tools_overhead_tokens": 6113,
+    "reply_headroom_remaining": 22347,
+    "headroom_ge_4096": true,
+    "prompt_ms": 117214.47,
+    "prompt_tps": 648.02,
+    "n_backend_calls_ge_65k": 1,
+    "truncated_zero_lines": 3,
+    "truncation_actual_events": 2,
+    "truncation_counter_note": "The broad regex counted two startup warnings about the model training context. All three request release records explicitly report truncated = 0."
+  },
+  "opencode_run": {
+    "rc": 0,
+    "wall_s": 125.57,
+    "user_tokens_counted": 69844,
+    "user_prompt_bytes": 257480,
+    "user_prompt_sha256": "773db2076c1384c0bdda0f2842c6dcae82162f59d09aee5c276d5538abbb3006",
+    "tool_calls": 0,
+    "compaction_events": 0,
+    "needles_hit": 5,
+    "needles_detail": {
+      "ALBATROSS-4821": true,
+      "CORMORANT-7394": true,
+      "KINGFISHER-2156": true,
+      "PEREGRINE-8603": true,
+      "SHEARWATER-5947": true
+    },
+    "reply_text": "```json\n{\n  \"albatross\": \"ALBATROSS-4821\",\n  \"cormorant\": \"CORMORANT-7394\",\n  \"kingfisher\": \"KINGFISHER-2156\",\n  \"peregrine\": \"PEREGRINE-8603\",\n  \"shearwater\": \"SHEARWATER-5947\"\n}\n```"
+  },
+  "pp32k_at_same_ctx": [
+    {
+      "rep": 1,
+      "uuid": "06983ee315d545a7bc0b516a5c42b0e8",
+      "prompt_n": 32768,
+      "prompt_tps": 630.78,
+      "ttft_s": 52.056,
+      "tg128": 55.93,
+      "wall_128_s": 54.334,
+      "n_out_toks": 128
+    },
+    {
+      "rep": 2,
+      "uuid": "7dcea58b9fde487faeba3551f3609e72",
+      "prompt_n": 32768,
+      "prompt_tps": 624.51,
+      "ttft_s": 52.532,
+      "tg128": 65.14,
+      "wall_128_s": 54.481,
+      "n_out_toks": 128
+    }
+  ],
+  "placement": {
+    "--gpu-layers": "all",
+    "--n-cpu-moe": "0",
+    "-ot": "per_layer_token_embd=CPU"
+  },
+  "audited_log_lines": [
+    "load_tensors: offloaded 42/42 layers to GPU",
+    "llama_context: n_ctx_seq (98304) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized",
+    "load_tensors: offloaded 6/6 layers to GPU",
+    "llama_context: n_ctx_seq (98304) < n_ctx_train (1048576) -- the full capacity of the model will not be utilized",
+    "slot print_timing: id  0 | task 0 | prompt eval time =  117214.47 ms / 75957 tokens (    1.54 ms per token,   648.02 tokens per second)",
+    "slot      release: id  0 | task 0 | stop processing: n_tokens = 76402, truncated = 0",
+    "slot print_timing: id  0 | task 220 | prompt eval time =   51948.06 ms / 32768 tokens (    1.59 ms per token,   630.78 tokens per second)",
+    "slot      release: id  0 | task 220 | stop processing: n_tokens = 32895, truncated = 0",
+    "slot print_timing: id  0 | task 297 | prompt eval time =   52469.86 ms / 32768 tokens (    1.60 ms per token,   624.51 tokens per second)",
+    "slot      release: id  0 | task 297 | stop processing: n_tokens = 32895, truncated = 0"
+  ]
+}

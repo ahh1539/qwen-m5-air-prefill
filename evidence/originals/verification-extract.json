@@ -1,0 +1,85 @@
+{
+  "checks_v2": {
+    "multiturn_t1_exact": true,
+    "multiturn_t2a_exact": true,
+    "multiturn_t2b_exact": true,
+    "multiturn_lens": [
+      364,
+      378,
+      84
+    ],
+    "multiturn_cached_ctrl": [
+      6409,
+      6412
+    ],
+    "multiturn_cached_cand": [
+      6409,
+      6412
+    ],
+    "seeded_n_toks": 64,
+    "seeded_toks_exact": true,
+    "seeded_toks_sha16": "f140675f32f4ac03",
+    "tool_call_norm_exact": true,
+    "slot_setup_tok_exact": true,
+    "slot_n_toks": 32,
+    "slot_restore_exact": true,
+    "slot_toks_sha16": "e5406e6b97134b00",
+    "slot_cached": [
+      5120,
+      5120
+    ],
+    "interrupt_n_toks": 32,
+    "interrupt_exact": true,
+    "interrupt_toks_sha16": "e7f898898922413f",
+    "interrupt_cached": [
+      5120,
+      5120
+    ],
+    "cand_draft_warns": 0
+  },
+  "ctx128k": {
+    "installed_v2_ctrl": {
+      "prompt_n": 131072,
+      "prompt_tps": 558.29,
+      "prompt_s": 234.78,
+      "pred_tps": 38.07,
+      "wall_s": 236.47,
+      "telem": {
+        "telem_dt_s": 236.39,
+        "gpu_only_j": 3895.84,
+        "prefill_gpu_j": 3870.56,
+        "gpu_avg_w": 16.48,
+        "max_therm": 0,
+        "swap_delta_mb": 0.0,
+        "peak_rss_gib": 16.1
+      },
+      "content_sha16": "b48a116488b55c24",
+      "content_head": "BENCH-CTX128KTEST0001 \n\n# ===== FILE: omlx/__init__.py =====\n\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"\nomlx: LLM infere",
+      "dispatch": "[FA_DISPATCH_COUNT] sparse_tensor=2560 fa_vec_sparse=310",
+      "swa": null
+    },
+    "cand_st2_ACDEFHIJ": {
+      "prompt_n": 131072,
+      "prompt_tps": 635.94,
+      "prompt_s": 206.11,
+      "pred_tps": 38.49,
+      "wall_s": 207.79,
+      "telem": {
+        "telem_dt_s": 207.7,
+        "gpu_only_j": 3351.24,
+        "prefill_gpu_j": 3326.64,
+        "gpu_avg_w": 16.13,
+        "max_therm": 0,
+        "swap_delta_mb": 0.0,
+        "peak_rss_gib": 16.14
+      },
+      "content_sha16": "b48a116488b55c24",
+      "content_head": "BENCH-CTX128KTEST0001 \n\n# ===== FILE: omlx/__init__.py =====\n\n# SPDX-License-Identifier: Apache-2.0\n\"\"\"\nomlx: LLM infere",
+      "dispatch": "[FA_DISPATCH_COUNT] sparse_tensor=2560 fa_vec_sparse=310 direct_idx=2480 hc_fuse=0 cont_ssm_conv=930 concat_ssm=7680 tiled_tr=512 cpy_f4=22939 mmid_reuse=16640 mmid_zskip=29952 sig_mul=0 gdn_r4=7680",
+      "swa": "[SWA_SKIP_COUNT] skipped=124 ran=35"
+    },
+    "exact_128k_text": true,
+    "note": "v1 omitted return_tokens=true on non-streaming /completion; 128K speed/energy/swap/thermal and non-empty 64-tok text SHA256 (b48a116488b55c24) match; raw token ID array was empty in v1."
+  },
+  "note": "128K comparison verified nonempty text hashes. Per-token checks were verified in the separate v2 state tests."
+}

@@ -1,0 +1,44 @@
+{
+  "UD-IQ2_S": {
+    "lru_trials_passed": 2,
+    "patches": [
+      {
+        "rep": 1,
+        "passed": true,
+        "timed_out": true,
+        "wall_s": 420.63,
+        "gpu_j": 6201.47,
+        "swap_delta_mib": -72.0
+      },
+      {
+        "rep": 2,
+        "passed": true,
+        "timed_out": true,
+        "wall_s": 420.43,
+        "gpu_j": 6034.97,
+        "swap_delta_mib": -32.0
+      }
+    ]
+  },
+  "UD-IQ3_XXS": {
+    "lru_trials_passed": 2,
+    "patches": [
+      {
+        "rep": 1,
+        "passed": true,
+        "timed_out": true,
+        "wall_s": 420.58,
+        "gpu_j": 5231.39,
+        "swap_delta_mib": -602.7
+      },
+      {
+        "rep": 2,
+        "passed": true,
+        "timed_out": true,
+        "wall_s": 420.58,
+        "gpu_j": 4418.9,
+        "swap_delta_mib": 981.7
+      }
+    ]
+  }
+}
